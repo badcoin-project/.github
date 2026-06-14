@@ -1,0 +1,69 @@
+name: Task
+description: Track a scoped maintenance, documentation, refactor, or follow-up task
+title: "Task: "
+labels:
+  - task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for scoped work that is not a reproducible bug. Repo-local templates remain authoritative when present.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      placeholder: badcoin-project/example-repo
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Documentation
+        - Maintenance
+        - Refactor
+        - Tests
+        - Tooling
+        - Web
+        - Explorer
+        - Pool
+        - Core
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this task is complete?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Link related issues, pull requests, docs, or discussions.
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Note repo-local instructions, risk, compatibility concerns, or things that should not change.
+    validations:
+      required: false
+  - type: textarea
+    id: validation
+    attributes:
+      label: Suggested validation
+      description: Tests, docs review, screenshots, linting, manual checks, or other verification expected.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: This task should not require publishing credentials, cookies, wallet files, SQL dumps, logs with secrets, backups, runtime files, local configs, or other private material.
+          required: true

@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Badcoin organization
+    url: https://github.com/badcoin-project
+    about: Start here for organization context and public repositories.
+  - name: Security reports
+    url: https://github.com/badcoin-project
+    about: Do not post vulnerabilities or secrets publicly. Use the repository Security tab when available.

@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a reproducible issue in a Badcoin repository
+title: "Bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use repo-local issue templates and docs when they exist. These organization defaults are fallbacks for repositories without their own guidance.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: Which Badcoin repository has the issue?
+      placeholder: badcoin-project/badcoin
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Branch, version, or commit
+      placeholder: main, development, v0.1.0, or commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the bug clearly and concisely.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, runtime, browser, database, node, pool, explorer, tool, or service context as relevant.
+      placeholder: |
+        - OS:
+        - Runtime/toolchain:
+        - Relevant config, sanitized:
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove credentials, cookies, wallet files, SQL dumps, private host details, tokens, and local configs before posting.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I did not include credentials, cookies, wallet files, SQL dumps, logs with secrets, backups, runtime files, local configs, or other private material.
+          required: true
+        - label: This is not a security-sensitive report. If it is, I will use private vulnerability reporting instead of a public issue.
+          required: true
